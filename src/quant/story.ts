@@ -24,6 +24,7 @@ import ivanErvinsPastil from "@/assets/ivan-ervins-pastil-website.jpg";
 import goAndMakeDisciples from "@/assets/go-and-make-disciples-website.jpg";
 import ivanTumacayCovenant from "@/assets/ivan-tumacay-covenant-website.jpg";
 import ileObaSupperClub from "@/assets/ileoba-supper-club-website.jpg";
+import bedroomQuant from "@/assets/bedroom-quant-website.jpg";
 import g1 from "@/assets/portfolio-graphic-1.jpg";
 import g2 from "@/assets/portfolio-graphic-2.jpg";
 import g3 from "@/assets/portfolio-graphic-3.jpg";
@@ -170,6 +171,7 @@ export const rangeBuilds = [
   { name: "Go and Make Disciples", tag: "Discipleship network", image: goAndMakeDisciples, url: "https://goandmakedisciples.onrender.com/" },
   { name: "My Covenant to the Lord", tag: "A covenant to the Lord", image: ivanTumacayCovenant, url: "https://ivan-tumacay-covenant.onrender.com/" },
   { name: "ILÉ OBA Supper Club", tag: "Storytelling supper club", image: ileObaSupperClub, url: "https://ileobasupperclub.com/" },
+  { name: "The Bedroom Quant", tag: "Quantitative trading education", image: bedroomQuant, url: "https://ivan-tumacay-trading.onrender.com/" },
 ];
 
 export const contacts = [
