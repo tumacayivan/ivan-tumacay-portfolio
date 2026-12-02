@@ -18,8 +18,6 @@ import {
 import { useFilm } from "./useFilm";
 import Hud from "./Hud";
 import Academy from "./Academy";
-import TumacayGroup from "./TumacayGroup";
-import Covenant from "./Covenant";
 import "./quant.css";
 
 const World = lazy(() => import("./world/World"));
@@ -405,8 +403,6 @@ const Film = () => {
             ))}
           </ul>
           <Academy />
-          <TumacayGroup />
-          <Covenant kicker="Built by Ivan" />
         </Act>
 
         {/* ============ ACT VII — THE RANGE ============ */}
