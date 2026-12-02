@@ -28,6 +28,7 @@ import ivanErvinsPastil from "@/assets/ivan-ervins-pastil-website.jpg";
 import goAndMakeDisciples from "@/assets/go-and-make-disciples-website.jpg";
 import ivanTumacayCovenant from "@/assets/ivan-tumacay-covenant-website.jpg";
 import ileObaSupperClub from "@/assets/ileoba-supper-club-website.jpg";
+import bedroomQuant from "@/assets/bedroom-quant-website.jpg";
 
 interface Project {
   name: string;
@@ -266,6 +267,14 @@ const liveSites: LiveSite[] = [
     image: ileObaSupperClub,
     url: "https://ileobasupperclub.com/",
     stack: "Web · Hospitality · Video",
+  },
+  {
+    name: "The Bedroom Quant",
+    tagline: "Quantitative Trading Education",
+    description: "Ivan's quantitative trading education site for Filipinos, built on data, maths and statistics: a 3D server-room opening, a twelve-scene story from the builder to the ladder, how a model learns, the numbers, and four levels from beginner to advanced. Education only, with no income promises.",
+    image: bedroomQuant,
+    url: "https://ivan-tumacay-trading.onrender.com/",
+    stack: "Web · 3D · Trading Education",
   },
 ];
 
