@@ -3,6 +3,8 @@ import type { Config } from "tailwindcss";
 export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  // The paint shop builds these class names at runtime (`paint-${id}`), so Tailwind never sees them in the source
+  safelist: ["paint-orange", "paint-neon", "paint-lime", "paint-red"],
   prefix: "",
   theme: {
     container: {
