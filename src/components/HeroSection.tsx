@@ -6,7 +6,7 @@ const HeroSection = () => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section className="relative min-h-screen overflow-hidden pt-28 pb-20 paper-grain">
+    <section id="top" className="relative min-h-screen overflow-hidden pt-28 pb-20 paper-grain">
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
         <div className="watermark text-[24vw] sm:text-[22vw] leading-none -rotate-12 select-none">
           CLASSIFIED

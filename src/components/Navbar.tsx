@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Menu, X, Lock } from "lucide-react";
 import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { useActiveSection } from "./scroll/useActiveSection";
 
 const navItems = [
   { label: "Services", href: "#services", code: "SEC-03" },
@@ -14,6 +15,7 @@ const navItems = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [now, setNow] = useState<string>("");
+  const active = useActiveSection();
 
   useEffect(() => {
     const tick = () => {
@@ -33,6 +35,7 @@ const Navbar = () => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
+      data-navbar
       className="fixed top-0 left-0 right-0 z-50"
     >
       <div className="diag-stripes h-2" />
@@ -59,18 +62,30 @@ const Navbar = () => {
           </a>
 
           <div className="hidden xl:flex items-center gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="group relative px-3 py-2 font-stencil text-xs lg:text-sm text-ink uppercase tracking-[0.18em] hover:text-stamp-red transition-colors"
-              >
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 font-courier text-[8px] text-ink-brown opacity-60">
-                  {item.code}
-                </span>
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = item.href === `#${active}`;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`group relative px-3 py-2 font-stencil text-xs lg:text-sm uppercase tracking-[0.18em] hover:text-stamp-red transition-colors ${
+                    isActive
+                      ? "text-stamp-red after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:bg-[hsl(var(--stamp-red))]"
+                      : "text-ink"
+                  }`}
+                >
+                  <span
+                    className={`absolute -top-1 left-1/2 -translate-x-1/2 font-courier text-[8px] ${
+                      isActive ? "text-stamp-red opacity-100" : "text-ink-brown opacity-60"
+                    }`}
+                  >
+                    {item.code}
+                  </span>
+                  {item.label}
+                </a>
+              );
+            })}
             <ThemeToggle />
             <a
               href="#contact"
@@ -99,17 +114,25 @@ const Navbar = () => {
             className="xl:hidden border-t-2 border-[hsl(var(--ink-charcoal))] bg-paper-cream"
           >
             <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col gap-3">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-center justify-between font-stencil text-sm tracking-[0.18em] text-ink uppercase hover:text-stamp-red transition-colors border-b border-dashed-ink pb-2"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <span>{item.label}</span>
-                  <span className="font-courier text-[10px] text-ink-brown">{item.code}</span>
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const isActive = item.href === `#${active}`;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`flex items-center justify-between font-stencil text-sm tracking-[0.18em] uppercase hover:text-stamp-red transition-colors border-b border-dashed-ink pb-2 ${
+                      isActive ? "text-stamp-red" : "text-ink"
+                    }`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <span>{item.label}</span>
+                    <span className={`font-courier text-[10px] ${isActive ? "text-stamp-red" : "text-ink-brown"}`}>
+                      {isActive ? `${item.code} // OPEN` : item.code}
+                    </span>
+                  </a>
+                );
+              })}
               <a
                 href="#contact"
                 className="mt-2 px-4 py-2.5 border-2 border-[hsl(var(--stamp-red))] bg-[hsl(var(--stamp-red))] text-[hsl(var(--paper))] font-blackops text-xs tracking-[0.18em] uppercase text-center"

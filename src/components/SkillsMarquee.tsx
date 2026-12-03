@@ -4,6 +4,8 @@ import {
   PenTool, Camera, Users, Laptop, ClipboardList, UserCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useRef } from "react";
+import { gsap, MOTION, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 interface Skill {
   icon: LucideIcon;
@@ -43,12 +45,52 @@ const SkillPill = ({ icon: Icon, label, idx }: Skill & { idx: number }) => (
   </div>
 );
 
+/** Most the ticker tape leans, in degrees, at full scroll speed. */
+const MAX_LEAN = 4;
+
+/**
+ * The intel ticker runs on its own. Scrolling the page pulls the tape one way
+ * and its header and footer lines the other, and the tape leans with the
+ * speed of the scroll before settling flat on the desk again.
+ */
 const SkillsMarquee = () => {
   const doubled = [...allSkills, ...allSkills];
+  const root = useRef<HTMLElement>(null);
+  const header = useRef<HTMLDivElement>(null);
+  const footer = useRef<HTMLDivElement>(null);
+  const tape = useRef<HTMLDivElement>(null);
+  const lean = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION.any, () => {
+        const range = { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 0.6 };
+        // The tape only ever slides left, so its leading edge never shows a gap
+        gsap.fromTo(tape.current, { xPercent: 0 }, { xPercent: -6, ease: "none", scrollTrigger: { ...range } });
+        gsap.fromTo([header.current, footer.current], { xPercent: -3 }, { xPercent: 3, ease: "none", scrollTrigger: { ...range } });
+
+        const setLean = gsap.quickTo(lean.current, "skewX", { duration: 0.5, ease: "power3.out" });
+        let settle: gsap.core.Tween | undefined;
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: (self) => {
+            setLean(gsap.utils.clamp(-MAX_LEAN, MAX_LEAN, self.getVelocity() / -500));
+            settle?.kill();
+            settle = gsap.delayedCall(0.15, () => setLean(0));
+          },
+        });
+        return () => settle?.kill();
+      });
+    },
+    { scope: root },
+  );
 
   return (
-    <section className="relative py-10 sm:py-14 overflow-hidden border-y-4 border-double border-ink bg-paper-beige paper-grain">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between mb-6">
+    <section ref={root} className="relative py-10 sm:py-14 overflow-hidden border-y-4 border-double border-ink bg-paper-beige paper-grain">
+      <div ref={header} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <span className="status-pulse" />
           <span className="font-blackops text-xs sm:text-sm tracking-[0.28em] text-stamp-red uppercase">
@@ -62,14 +104,18 @@ const SkillsMarquee = () => {
       </div>
 
       <div className="marquee-container">
-        <div className="flex gap-3 animate-marquee-left" style={{ width: "max-content" }}>
-          {doubled.map((skill, i) => (
-            <SkillPill key={`${skill.label}-${i}`} {...skill} idx={(i % allSkills.length) + 1} />
-          ))}
+        <div ref={lean}>
+          <div ref={tape}>
+            <div className="flex gap-3 animate-marquee-left" style={{ width: "max-content" }}>
+              {doubled.map((skill, i) => (
+                <SkillPill key={`${skill.label}-${i}`} {...skill} idx={(i % allSkills.length) + 1} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mt-6 flex items-center justify-between font-courier text-[10px] text-ink-brown tracking-widest">
+      <div ref={footer} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mt-6 flex items-center justify-between font-courier text-[10px] text-ink-brown tracking-widest">
         <span>TRANSMISSION OPEN</span>
         <span>SIGNAL VERIFIED - NO BREAK</span>
       </div>
