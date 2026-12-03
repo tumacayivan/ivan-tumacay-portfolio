@@ -6,7 +6,7 @@ export const DETONATE_EVENT = "detonate";
 export const detonate = () => window.dispatchEvent(new Event(DETONATE_EVENT));
 
 /** The element the shockwave shakes. */
-const STAGE_ID = "stage";
+const STAGE_ID = "main";
 
 const FLASH_RISE = 90;
 const FLASH_FALL = 620;

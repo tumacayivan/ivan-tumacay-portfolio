@@ -1,18 +1,5 @@
 import { useEffect, useRef } from "react";
-
-/** Sections the meter can name, in page order. */
-const SCENES: { id: string; label: string }[] = [
-  { id: "top", label: "Ignition" },
-  { id: "subject-profile", label: "Personnel file" },
-  { id: "trading-bots", label: "The apparatus" },
-  { id: "portfolio", label: "Exposure sheets" },
-  { id: "services", label: "Working programme" },
-  { id: "education", label: "Training" },
-  { id: "experience", label: "Test log" },
-  { id: "software-portfolio", label: "Field records" },
-  { id: "why", label: "Closing statement" },
-  { id: "contact", label: "Authorisation" },
-];
+import { SCENES } from "./sections";
 
 const SWEEP = 232; // degrees of needle travel
 const R = 44;

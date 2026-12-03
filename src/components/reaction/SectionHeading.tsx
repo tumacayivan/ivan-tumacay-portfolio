@@ -32,7 +32,9 @@ const SectionHeading = ({ code, kicker, title, accent, children, meta }: Section
       aria-hidden
       className="hidden lg:flex items-end self-stretch font-doc text-[11px] font-semibold tracking-[0.4em] uppercase text-ember [writing-mode:vertical-rl] rotate-180 pb-1"
     >
-      {code}
+      <span data-fx="margin-code" className="inline-block">
+        {code}
+      </span>
     </div>
 
     <div className="min-w-0">
@@ -47,7 +49,7 @@ const SectionHeading = ({ code, kicker, title, accent, children, meta }: Section
         {accent && (
           <>
             {" "}
-            <span className="ignited">{accent}</span>
+            <span data-fx="exposure" className="ignited">{accent}</span>
           </>
         )}
       </h2>

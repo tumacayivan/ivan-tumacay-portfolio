@@ -119,7 +119,7 @@ const TradingBotsSection = () => {
       data-code="Part II · 03"
       className="relative py-24 sm:py-32 overflow-hidden bg-base-2"
     >
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-ember" />
+      <div aria-hidden data-fx="filament" className="absolute inset-x-0 top-0 h-px bg-ember" />
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"

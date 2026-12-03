@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { useActiveSection } from "./reaction/useActiveSection";
 
 const navItems = [
   { label: "The apparatus", href: "#trading-bots", code: "03" },
@@ -14,6 +15,7 @@ const navItems = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
@@ -26,6 +28,7 @@ const Navbar = () => {
 
   return (
     <motion.nav
+      data-navbar
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -53,17 +56,31 @@ const Navbar = () => {
         </a>
 
         <div className="hidden min-[1480px]:flex items-center gap-0.5">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="group relative whitespace-nowrap px-2 min-[1900px]:px-3.5 py-2 font-doc text-[12px] font-medium uppercase tracking-[0.08em] min-[1900px]:tracking-[0.14em] text-ink/80 hover:text-ink transition-colors"
-            >
-              <span className="text-ember/70 mr-1.5 group-hover:text-ember transition-colors">{item.code}</span>
-              {item.label}
-              <span className="absolute left-2 right-2 min-[1900px]:left-3.5 min-[1900px]:right-3.5 bottom-1 h-px bg-ember scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = item.href === `#${active}`;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`group relative whitespace-nowrap px-2 min-[1900px]:px-3.5 py-2 font-doc text-[12px] font-medium uppercase tracking-[0.08em] min-[1900px]:tracking-[0.14em] transition-colors ${
+                  isActive ? "text-ink" : "text-ink/80 hover:text-ink"
+                }`}
+              >
+                <span
+                  className={`mr-1.5 transition-colors ${isActive ? "text-ember" : "text-ember/70 group-hover:text-ember"}`}
+                >
+                  {item.code}
+                </span>
+                {item.label}
+                <span
+                  className={`absolute left-2 right-2 min-[1900px]:left-3.5 min-[1900px]:right-3.5 bottom-1 h-px bg-ember origin-left transition-transform duration-300 ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -121,7 +138,10 @@ const Navbar = () => {
                   initial={{ x: -30, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.1 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-baseline justify-between gap-4 py-3 border-b border-line/15 font-display text-2xl uppercase text-ink hover:text-ember transition-colors"
+                  aria-current={item.href === `#${active}` ? "location" : undefined}
+                  className={`flex items-baseline justify-between gap-4 py-3 border-b border-line/15 font-display text-2xl uppercase hover:text-ember transition-colors ${
+                    item.href === `#${active}` ? "text-ember" : "text-ink"
+                  }`}
                   onClick={() => setMobileOpen(false)}
                 >
                   <span>{item.label}</span>

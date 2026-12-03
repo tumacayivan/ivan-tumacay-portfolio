@@ -95,7 +95,7 @@ const ServicesSection = () => {
       data-code="Part II · 05"
       className="relative py-24 sm:py-32 bg-base-2 overflow-hidden"
     >
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-line/20" />
+      <div aria-hidden data-fx="filament" className="absolute inset-x-0 top-0 h-px bg-line/20" />
       <div className="gutter relative">
         <SectionHeading
           code="Doc · 05"
