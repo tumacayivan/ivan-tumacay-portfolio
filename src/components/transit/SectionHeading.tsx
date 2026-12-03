@@ -27,7 +27,7 @@ const SectionHeading = ({ stage, kicker, title, accent, children, meta }: Sectio
     {/* Stage rail */}
     <div aria-hidden className="hidden lg:flex flex-col items-center gap-4 self-stretch pb-3">
       <span className="font-tele text-sm tracking-[0.2em] text-gold">{stage}</span>
-      <span className="w-px flex-1 bg-gradient-to-b from-gold/60 to-transparent" />
+      <span data-fx="stage-rail" className="w-px flex-1 bg-gradient-to-b from-gold/60 to-transparent" />
     </div>
 
     <div className="min-w-0">

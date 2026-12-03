@@ -115,7 +115,7 @@ const ServicesSection = () => {
       data-coord="Stage 05 · Capability"
       className="relative py-24 sm:py-32 bg-deep-2 overflow-hidden"
     >
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rule/20 to-transparent" />
+      <div aria-hidden data-fx="horizon" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rule/20 to-transparent" />
       <div className="gutter relative">
         <SectionHeading
           stage="05"

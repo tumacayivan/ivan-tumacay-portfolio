@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { useActiveSection } from "./transit/useActiveSection";
 
 const navItems = [
   { label: "Trading Bots", href: "#trading-bots", stage: "03" },
@@ -34,6 +35,7 @@ const Patch = () => (
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 30, mass: 0.4 });
 
@@ -46,6 +48,7 @@ const Navbar = () => {
 
   return (
     <motion.nav
+      data-navbar
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -67,25 +70,35 @@ const Navbar = () => {
         </a>
 
         <div className="hidden min-[1240px]:flex items-center gap-0.5">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="group relative whitespace-nowrap px-2 min-[1560px]:px-4 py-2 font-tele text-xs font-medium uppercase tracking-[0.1em] min-[1560px]:tracking-[0.18em] text-ice/75 hover:text-ice transition-colors"
-            >
-              <span
-                aria-hidden
-                className="absolute left-1/2 -translate-x-1/2 -top-1.5 text-[0.75rem] tracking-[0.1em] text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          {navItems.map((item) => {
+            const isActive = item.href === `#${active}`;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`group relative whitespace-nowrap px-2 min-[1560px]:px-4 py-2 font-tele text-xs font-medium uppercase tracking-[0.1em] min-[1560px]:tracking-[0.18em] transition-colors ${
+                  isActive ? "text-ice" : "text-ice/75 hover:text-ice"
+                }`}
               >
-                {item.stage}
-              </span>
-              {item.label}
-              <span
-                aria-hidden
-                className="absolute left-2 right-2 min-[1560px]:left-4 min-[1560px]:right-4 bottom-1 h-px bg-gold scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-700 ease-transit"
-              />
-            </a>
-          ))}
+                <span
+                  aria-hidden
+                  className={`absolute left-1/2 -translate-x-1/2 -top-1.5 text-[0.75rem] tracking-[0.1em] text-gold transition-opacity duration-500 ${
+                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                  }`}
+                >
+                  {item.stage}
+                </span>
+                {item.label}
+                <span
+                  aria-hidden
+                  className={`absolute left-2 right-2 min-[1560px]:left-4 min-[1560px]:right-4 bottom-1 h-px bg-gold origin-left transition-transform duration-700 ease-transit ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -141,7 +154,10 @@ const Navbar = () => {
                   initial={{ x: -24, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.12 + i * 0.06, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-baseline justify-between gap-4 py-3.5 border-b border-rule/10 plate text-2xl text-ice hover:text-gold transition-colors"
+                  aria-current={item.href === `#${active}` ? "location" : undefined}
+                  className={`flex items-baseline justify-between gap-4 py-3.5 border-b border-rule/10 plate text-2xl hover:text-gold transition-colors ${
+                    item.href === `#${active}` ? "text-gold" : "text-ice"
+                  }`}
                   onClick={() => setMobileOpen(false)}
                 >
                   <span>{item.label}</span>

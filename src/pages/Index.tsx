@@ -5,6 +5,8 @@ import IntroSequence from "@/components/transit/IntroSequence";
 import Warp from "@/components/transit/Warp";
 import MissionHUD from "@/components/transit/MissionHUD";
 import DockingRing from "@/components/transit/DockingRing";
+import SectionNav from "@/components/transit/SectionNav";
+import ScrollFX from "@/components/transit/ScrollFX";
 import HeroSection from "@/components/HeroSection";
 import SubjectProfileSection from "@/components/SubjectProfileSection";
 import SkillsMarquee from "@/components/SkillsMarquee";
@@ -24,13 +26,27 @@ import FooterSection from "@/components/FooterSection";
 const Index = () => {
   return (
     <div className="relative min-h-screen overflow-x-clip">
+      <a
+        href="#main"
+        onClick={(e) => {
+          // Move keyboard focus past the navigation, not just the scroll position
+          e.preventDefault();
+          const main = document.getElementById("main");
+          main?.focus({ preventScroll: true });
+          main?.scrollIntoView();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-3 focus:bg-gold focus:text-on-gold focus:font-tele focus:font-semibold focus:uppercase focus:tracking-[0.18em] focus:text-xs"
+      >
+        Skip to content
+      </a>
       <IntroSequence />
       <Warp />
       <BackgroundMusic />
       <ControlsNotice />
       <MissionHUD />
       <Navbar />
-      <main>
+      <SectionNav />
+      <main id="main" tabIndex={-1} className="outline-none">
         <HeroSection />
         <SubjectProfileSection />
         <SkillsMarquee />
@@ -46,6 +62,7 @@ const Index = () => {
         <WhySection />
       </main>
       <FooterSection />
+      <ScrollFX />
     </div>
   );
 };

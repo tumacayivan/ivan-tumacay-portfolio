@@ -61,7 +61,7 @@ const FooterSection = () => {
       data-coord="Stage 10 · Call home"
       className="relative pt-24 sm:pt-32 overflow-hidden bg-deep-2"
     >
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+      <div aria-hidden data-fx="horizon" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"

@@ -1,18 +1,5 @@
 import { useEffect, useRef } from "react";
-
-/** Places the mission passes through, in page order. */
-const SCENES: { id: string; label: string }[] = [
-  { id: "top", label: "Departure" },
-  { id: "subject-profile", label: "Crew" },
-  { id: "trading-bots", label: "Instrument bay" },
-  { id: "portfolio", label: "Archive" },
-  { id: "services", label: "The monolith" },
-  { id: "education", label: "Training" },
-  { id: "experience", label: "Mission log" },
-  { id: "software-portfolio", label: "Worlds visited" },
-  { id: "why", label: "What comes home" },
-  { id: "contact", label: "Transmission" },
-];
+import { SCENES } from "./sections";
 
 /** Scroll speed that counts as the speed of light, in px/s. */
 const C = 5200;
