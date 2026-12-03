@@ -228,32 +228,57 @@ body {
   filter: saturate(1) brightness(1);
 }
 
+/* ---------- Scene selection: act rail (lg+), slate pill + sheet (below lg) ---------- */
+
 .q-rail {
   position: fixed;
   right: calc(var(--q-gutter) * 0.4);
   top: 50%;
   transform: translateY(-50%);
   z-index: 35;
-  display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 10px;
+  transition: opacity 0.5s, visibility 0.5s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.q-rail a {
+.q-rail[data-show="0"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(10px, -50%);
+}
+.q-rail a,
+.q-rail-rewind {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
   height: 14px;
+  min-width: 34px;
+  color: var(--q-dim);
 }
-.q-rail a span:first-child {
+/* Labels only while hovered/focused, on a black slate, so they never sit on the copy */
+.q-rail-label {
+  position: absolute;
+  white-space: nowrap;
+  right: calc(100% + 12px);
+  top: 50%;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #000;
+  border: 1px solid var(--q-line);
   opacity: 0;
-  transform: translateX(6px);
-  transition: all 0.3s;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.q-rail a:hover span:first-child,
-.q-rail a[aria-current="step"] span:first-child {
+.q-rail a:hover .q-rail-label,
+.q-rail a:focus-visible .q-rail-label,
+.q-rail-rewind:hover .q-rail-label,
+.q-rail-rewind:focus-visible .q-rail-label {
   opacity: 1;
-  transform: none;
+  transform: translate(0, -50%);
 }
 .q-rail i {
   display: block;
@@ -262,9 +287,126 @@ body {
   background: var(--q-faint);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.q-rail a[aria-current="step"] i {
+.q-rail a:hover i {
+  width: 22px;
+  background: var(--q-amber);
+}
+.q-rail a[aria-current="location"] i {
   width: 34px;
   background: var(--q-bull);
+}
+.q-rail-rewind {
+  margin-top: 8px;
+  height: 24px;
+}
+.q-rail-rewind:hover {
+  color: var(--q-amber);
+}
+
+.q-pill-dock {
+  position: fixed;
+  left: var(--q-gutter);
+  right: var(--q-gutter);
+  bottom: calc(var(--q-bar) + 12px + env(safe-area-inset-bottom, 0px));
+  z-index: 41;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.4s, visibility 0.4s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.q-pill-dock[data-show="0"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+}
+.q-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  pointer-events: auto;
+  white-space: nowrap;
+  background: #000;
+  border: 1px solid var(--q-line);
+  color: var(--q-ink);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+}
+.q-pill:hover {
+  border-color: var(--q-amber);
+}
+.q-pill-tape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  overflow: hidden;
+}
+.q-pill-tape > span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--q-bull);
+}
+
+.q-scenes-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgba(0, 0, 0, 0.6);
+}
+.q-scenes {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: #000;
+  border-top: 1px solid var(--q-line);
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  color: var(--q-ink);
+  animation: q-sheet-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes q-sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+}
+.q-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0 12px 14px;
+  border-bottom: 1px solid var(--q-line);
+  text-align: left;
+}
+.q-scene::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--q-faint);
+}
+.q-scene:hover .q-serif {
+  color: var(--q-amber);
+}
+.q-scene[aria-current="location"]::before {
+  width: 8px;
+  background: var(--q-bull);
+  box-shadow: 0 0 10px var(--q-bull);
+}
+.q-scene[aria-current="location"] .q-serif {
+  color: var(--q-bull);
 }
 
 .q-pipeline-dot {
@@ -283,8 +425,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .q-grain,
   .q-rec,
-  .q-pipeline-dot {
+  .q-pipeline-dot,
+  .q-scenes {
     animation: none;
+  }
+  .q-rail,
+  .q-rail-label,
+  .q-pill-dock {
+    transition: none;
   }
 }
 

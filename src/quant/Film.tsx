@@ -33,7 +33,7 @@ const Slate = ({ i }: { i: number }) => {
     <header className="mb-14 sm:mb-20">
       <div className="q-label flex items-center gap-3 mb-5" data-reveal>
         <span className="text-[var(--q-bull)]">{a.act}</span>
-        <span className="h-px w-10 bg-[var(--q-line)]" />
+        <span data-slate-rule className="h-px w-10 bg-[var(--q-line)]" />
         <span>{a.time}</span>
         <span className="hidden sm:inline">· {a.where}</span>
       </div>
@@ -179,6 +179,19 @@ const Film = () => {
 
   return (
     <div ref={root} className="q-root">
+      <a
+        href="#main"
+        onClick={(e) => {
+          // Move keyboard focus past the film furniture, not just the scroll position
+          e.preventDefault();
+          const main = document.getElementById("main");
+          main?.focus({ preventScroll: true });
+          main?.scrollIntoView();
+        }}
+        className="q-btn sr-only focus:not-sr-only focus:!fixed focus:left-4 focus:top-[calc(var(--q-bar)+12px)] focus:z-[60]"
+      >
+        Skip to content
+      </a>
       {world && (
         <Suspense fallback={null}>
           <World />
@@ -186,7 +199,7 @@ const Film = () => {
       )}
       <Hud act={act} />
 
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         {/* ============ COLD OPEN ============ */}
         <section id="cold-open" data-act={0} data-hero className="relative z-10 h-[260vh]" aria-label="Cold open">
           <div className="sticky top-0 h-[100svh] overflow-hidden">
