@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
  *  - [data-split] headlines rise word by word
  *  - [data-reveal] blocks fade up, [data-stagger] children cascade
  *  - [data-parallax] drifts against the scroll
+ *  - [data-slate-rule] act-slate hairlines draw out with the scroll
  *  - the cold open scrubs its copy away and hands over to the line
  */
 export const useFilm = (root: RefObject<HTMLElement>, onAct: (i: number) => void) => {
@@ -99,6 +100,20 @@ export const useFilm = (root: RefObject<HTMLElement>, onAct: (i: number) => void
           ease: "none",
           scrollTrigger: { trigger: s, start: "top 20%", end: "bottom -20%", scrub: true },
         });
+      });
+
+      // Act slates: the hairline between act and timecode draws out like a playhead
+      gsap.utils.toArray<HTMLElement>("[data-slate-rule]").forEach((r) => {
+        gsap.fromTo(
+          r,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            transformOrigin: "left center",
+            ease: "none",
+            scrollTrigger: { trigger: r, start: "top 92%", end: "top 55%", scrub: 0.6 },
+          },
+        );
       });
 
       // Cold open: copy dissolves, "follow the line" holds, then the dive

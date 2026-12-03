@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { acts, story } from "./story";
+import ActNav from "./ActNav";
 
 const pad = (n: number, w = 2) => String(Math.floor(n)).padStart(w, "0");
 
-/** Letterbox bars, timecode, act slate, chapter rail, and the lens flash. */
+/** Letterbox bars, timecode, act slate, scene selection, and the lens flash. */
 const Hud = ({ act }: { act: number }) => {
   const tc = useRef<HTMLSpanElement>(null);
   const flash = useRef<HTMLDivElement>(null);
@@ -72,14 +73,7 @@ const Hud = ({ act }: { act: number }) => {
         </div>
       </footer>
 
-      <nav className="q-rail hidden md:flex" aria-label="Acts">
-        {acts.map((x, i) => (
-          <a key={x.id} href={`#${x.id}`} aria-current={i === act ? "step" : undefined} aria-label={`${x.act}: ${x.title}`}>
-            <span className="q-label !text-[10px] whitespace-nowrap">{x.title}</span>
-            <i />
-          </a>
-        ))}
-      </nav>
+      <ActNav act={act} />
     </>
   );
 };
