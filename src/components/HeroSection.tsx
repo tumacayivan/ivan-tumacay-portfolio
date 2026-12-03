@@ -32,8 +32,9 @@ const specialties = [
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[88svh] overflow-hidden pt-16">
+    <section id="top" className="relative min-h-[88svh] overflow-hidden pt-16">
       <img
+        data-fx="backdrop"
         src={operationRoom}
         alt="Cinematic strategy room with a planning table, maps, and red tactical lighting"
         className="absolute inset-0 h-full w-full object-cover"

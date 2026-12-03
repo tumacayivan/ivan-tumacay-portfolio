@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { BriefcaseBusiness, FileText, Menu, RadioTower, ShieldCheck, X } from "lucide-react";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { useActiveSection } from "./scroll/useActiveSection";
 
 const navItems = [
   { label: "Evidence", href: "#portfolio" },
@@ -13,12 +14,14 @@ const navItems = [
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const active = useActiveSection();
 
   return (
     <motion.nav
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
+      data-navbar
       className="fixed left-0 right-0 top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
@@ -33,15 +36,23 @@ const Navbar = () => {
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="px-3 py-2 text-sm font-bold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = item.href === `#${active}`;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative px-3 py-2 text-sm font-bold transition-colors hover:bg-secondary hover:text-foreground ${
+                  isActive
+                    ? "bg-secondary text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:bg-primary"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -75,17 +86,23 @@ const Navbar = () => {
           className="border-t border-border/70 bg-background/95 lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="flex items-center justify-between border border-border/60 bg-card/60 px-4 py-3 text-base font-bold text-foreground"
-                onClick={() => setMobileOpen(false)}
-              >
-                {item.label}
-                <FileText className="h-4 w-4 text-primary" />
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = item.href === `#${active}`;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`flex items-center justify-between border px-4 py-3 text-base font-bold text-foreground transition-colors hover:bg-surface-hover ${
+                    isActive ? "border-primary/60 bg-primary/10" : "border-border/60 bg-card/60"
+                  }`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                  <FileText className="h-4 w-4 text-primary" />
+                </a>
+              );
+            })}
             <a
               href="mailto:tumacayivan@gmail.com"
               className="mt-2 inline-flex items-center justify-center gap-2 border border-primary bg-primary px-4 py-3 font-black text-primary-foreground"

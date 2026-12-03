@@ -115,7 +115,7 @@ const ExperienceSection = () => {
         </motion.div>
 
         <div className="relative">
-          <div className="absolute bottom-0 left-5 top-0 hidden w-px bg-border/70 md:block" />
+          <div data-fx="thread" className="absolute bottom-0 left-5 top-0 hidden w-px bg-border/70 md:block" />
 
           <div className="grid gap-4">
             {experiences.map((exp, i) => {
