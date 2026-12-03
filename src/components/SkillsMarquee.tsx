@@ -4,6 +4,8 @@ import {
   PenTool, Camera, Users, Laptop, ClipboardList, UserCheck, TrendingUp,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useRef } from "react";
+import { gsap, MOTION, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 interface Skill {
   icon: LucideIcon;
@@ -43,11 +45,50 @@ const SkillPill = ({ icon: Icon, label, idx }: Skill & { idx: number }) => (
   </div>
 );
 
+/** Most the tape leans, in degrees, at full scroll speed. */
+const MAX_LEAN = 6;
+
+/**
+ * The skills tape. Scrolling slides the tape against its header and footer
+ * strips, and the tape leans with the speed of the scroll like a board
+ * reacting to a fast market, then settles flat when the page stops.
+ */
 const SkillsMarquee = () => {
   const doubled = [...allSkills, ...allSkills];
+  const root = useRef<HTMLElement>(null);
+  const tape = useRef<HTMLDivElement>(null);
+  const lean = useRef<HTMLDivElement>(null);
+  const strips = useRef<(HTMLDivElement | null)[]>([]);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION.any, () => {
+        const scrub = { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 0.6 };
+        gsap.fromTo(tape.current, { xPercent: 4 }, { xPercent: -4, ease: "none", scrollTrigger: scrub });
+        strips.current.forEach((strip) => {
+          if (strip) gsap.fromTo(strip, { xPercent: -1.5 }, { xPercent: 1.5, ease: "none", scrollTrigger: scrub });
+        });
+
+        const setLean = gsap.quickTo(lean.current, "skewX", { duration: 0.6, ease: "power3.out" });
+        let settle: gsap.core.Tween | undefined;
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: (self) => {
+            setLean(gsap.utils.clamp(-MAX_LEAN, MAX_LEAN, self.getVelocity() / -400));
+            settle?.kill();
+            settle = gsap.delayedCall(0.15, () => setLean(0));
+          },
+        });
+      });
+    },
+    { scope: root },
+  );
 
   return (
-    <section className="relative py-10 sm:py-14 overflow-hidden border-y border-[hsl(var(--accent-red)/0.3)] bg-[hsl(45_36%_97%)] paper-grain">
+    <section ref={root} aria-label="Skills" className="relative py-10 sm:py-14 overflow-hidden border-y border-[hsl(var(--accent-red)/0.3)] bg-[hsl(45_36%_97%)] paper-grain">
       {/* Subtle scan grid */}
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -58,7 +99,7 @@ const SkillsMarquee = () => {
         }}
       />
 
-      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between mb-6 relative">
+      <div ref={(el) => { strips.current[0] = el; }} className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between mb-6 relative">
         <div className="flex items-center gap-3">
           <span className="status-pulse" />
           <span className="font-blackops text-base sm:text-lg tracking-[0.28em] text-[hsl(var(--ink-charcoal))] uppercase">
@@ -78,14 +119,18 @@ const SkillsMarquee = () => {
         <div className="absolute left-0 top-0 bottom-0 w-32 z-10 pointer-events-none bg-gradient-to-r from-[hsl(45_36%_97%)] to-transparent" />
         <div className="absolute right-0 top-0 bottom-0 w-32 z-10 pointer-events-none bg-gradient-to-l from-[hsl(45_36%_97%)] to-transparent" />
 
-        <div className="flex gap-3 animate-marquee-left" style={{ width: "max-content" }}>
-          {doubled.map((skill, i) => (
-            <SkillPill key={`${skill.label}-${i}`} {...skill} idx={(i % allSkills.length) + 1} />
-          ))}
+        <div ref={tape}>
+          <div ref={lean}>
+            <div className="flex gap-3 animate-marquee-left" style={{ width: "max-content" }}>
+              {doubled.map((skill, i) => (
+                <SkillPill key={`${skill.label}-${i}`} {...skill} idx={(i % allSkills.length) + 1} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 mt-6 flex items-center justify-between font-courier text-[11px] text-[hsl(var(--ink-brown))] tracking-[0.32em] uppercase relative">
+      <div ref={(el) => { strips.current[1] = el; }} className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 mt-6 flex items-center justify-between font-courier text-[11px] text-[hsl(var(--ink-brown))] tracking-[0.32em] uppercase relative">
         <span>◉ MARKETS OPEN</span>
         <span className="text-[hsl(var(--accent-red))]">TAPE RUNNING · NO HALT</span>
       </div>

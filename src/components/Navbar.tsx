@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Menu, X, TrendingUp, Phone, DollarSign, FileText } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useActiveSection } from "./floor/useActiveSection";
 
 const RESUME_URL = "https://drive.google.com/file/d/1N3YPZIZz6KYbY59ud0P5x2tHqC1TKQbW/view?usp=sharing";
 
@@ -15,6 +16,7 @@ const navItems = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [now, setNow] = useState<string>("");
+  const active = useActiveSection();
 
   useEffect(() => {
     const tick = () => {
@@ -34,6 +36,7 @@ const Navbar = () => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
+      data-navbar
       className="fixed top-0 left-0 right-0 z-50"
     >
       {/* Red/black warning stripe — classified signature */}
@@ -88,19 +91,33 @@ const Navbar = () => {
           </a>
 
           <div className="hidden min-[1200px]:flex items-center gap-0.5">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="group relative px-3 lg:px-4 py-2 font-blackops text-[15px] text-[hsl(var(--ink-charcoal))] uppercase tracking-[0.22em] hover:text-[hsl(var(--accent-red))] transition-colors"
-              >
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 font-courier text-[9px] tracking-[0.2em] text-[hsl(var(--accent-red))] opacity-60 group-hover:opacity-100 transition-opacity">
-                  {item.code}
-                </span>
-                {item.label}
-                <span className="absolute left-3 right-3 bottom-1.5 h-px bg-[hsl(var(--accent-red))] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = item.href === `#${active}`;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`group relative px-3 lg:px-4 py-2 font-blackops text-[15px] uppercase tracking-[0.22em] hover:text-[hsl(var(--accent-red))] transition-colors ${
+                    isActive ? "text-[hsl(var(--accent-red))]" : "text-[hsl(var(--ink-charcoal))]"
+                  }`}
+                >
+                  <span
+                    className={`absolute -top-1 left-1/2 -translate-x-1/2 font-courier text-[9px] tracking-[0.2em] text-[hsl(var(--accent-red))] transition-opacity ${
+                      isActive ? "opacity-100" : "opacity-60 group-hover:opacity-100"
+                    }`}
+                  >
+                    {item.code}
+                  </span>
+                  {item.label}
+                  <span
+                    className={`absolute left-3 right-3 bottom-1.5 h-px bg-[hsl(var(--accent-red))] origin-left transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </a>
+              );
+            })}
             <a
               href={RESUME_URL}
               target="_blank"
@@ -141,7 +158,10 @@ const Navbar = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="flex items-center justify-between font-blackops text-base tracking-[0.22em] text-[hsl(var(--ink-charcoal))] uppercase hover:text-[hsl(var(--accent-red))] transition-colors border-b border-dashed-ink pb-2"
+                  aria-current={item.href === `#${active}` ? "location" : undefined}
+                  className={`flex items-center justify-between font-blackops text-base tracking-[0.22em] uppercase hover:text-[hsl(var(--accent-red))] transition-colors border-b border-dashed-ink pb-2 ${
+                    item.href === `#${active}` ? "text-[hsl(var(--accent-red))]" : "text-[hsl(var(--ink-charcoal))]"
+                  }`}
                   onClick={() => setMobileOpen(false)}
                 >
                   <span>{item.label}</span>

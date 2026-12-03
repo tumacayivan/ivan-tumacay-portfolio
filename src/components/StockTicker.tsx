@@ -50,10 +50,12 @@ const StockTicker = () => {
         <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none bg-gradient-to-r from-[hsl(45_36%_97%)] to-transparent" />
         <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none bg-gradient-to-l from-[hsl(45_36%_97%)] to-transparent" />
 
-        <div className="flex items-center animate-marquee-left" style={{ width: "max-content" }}>
-          {doubled.map((t, i) => (
-            <TickItem key={`${t.sym}-${i}`} t={t} />
-          ))}
+        <div data-fx="tape">
+          <div className="flex items-center animate-marquee-left" style={{ width: "max-content" }}>
+            {doubled.map((t, i) => (
+              <TickItem key={`${t.sym}-${i}`} t={t} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

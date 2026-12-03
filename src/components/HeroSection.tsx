@@ -26,7 +26,7 @@ const HeroSection = () => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-32 pb-20">
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32 pb-20">
       {/* Soft golden spotlight from above */}
       <div className="absolute inset-x-0 top-0 h-[520px] pointer-events-none"
            style={{ background: "radial-gradient(ellipse at 50% 0%, hsl(45 95% 60% / 0.22) 0%, transparent 62%)" }} />
