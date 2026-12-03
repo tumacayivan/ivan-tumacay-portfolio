@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Menu, X, Lock } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useActiveSection } from "./dossier/useActiveSection";
 
 const navItems = [
   { label: "Services", href: "#services", code: "SEC-03" },
@@ -13,6 +14,8 @@ const navItems = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [now, setNow] = useState<string>("");
+  const active = useActiveSection();
+  const isCurrent = (href: string) => href === `#${active}`;
 
   useEffect(() => {
     const tick = () => {
@@ -32,6 +35,7 @@ const Navbar = () => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
+      data-navbar
       className="fixed top-0 left-0 right-0 z-50"
     >
       <div className="diag-stripes h-2" />
@@ -58,21 +62,39 @@ const Navbar = () => {
           </a>
 
           <div className="hidden min-[1240px]:flex items-center min-[1480px]:gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="group relative px-2 min-[1480px]:px-3 py-2 font-stencil text-sm min-[1480px]:text-base text-ink uppercase tracking-[0.1em] min-[1480px]:tracking-[0.18em] hover:text-ink transition-colors"
-              >
-                <span className="absolute -top-1 left-1/2 -translate-x-1/2 font-courier text-[11px] text-ink-brown opacity-60">
-                  {item.code}
-                </span>
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const current = isCurrent(item.href);
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={current ? "location" : undefined}
+                  className="group relative px-2 min-[1480px]:px-3 py-2 font-stencil text-sm min-[1480px]:text-base text-ink uppercase tracking-[0.1em] min-[1480px]:tracking-[0.18em] hover:text-ink transition-colors"
+                >
+                  <span
+                    className={`absolute -top-1 left-1/2 -translate-x-1/2 font-courier text-[11px] text-ink-brown transition-opacity ${
+                      current ? "opacity-100" : "opacity-60 group-hover:opacity-100"
+                    }`}
+                  >
+                    {item.code}
+                  </span>
+                  {item.label}
+                  {/* Ink rule under the file being read, drawn on hover for the rest */}
+                  <span
+                    aria-hidden
+                    className={`absolute left-2 right-2 min-[1480px]:left-3 min-[1480px]:right-3 bottom-0.5 h-[3px] bg-ink origin-left transition-transform duration-300 ${
+                      current ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                </a>
+              );
+            })}
             <a
               href="#contact"
-              className="ml-2 px-4 py-2 border-2 border-[hsl(var(--ink-charcoal))] bg-[hsl(var(--ink-charcoal))] text-[hsl(var(--paper))] font-blackops text-sm tracking-[0.18em] uppercase hover:bg-[hsl(var(--paper))] hover:text-ink transition-colors"
+              aria-current={isCurrent("#contact") ? "location" : undefined}
+              className={`ml-2 px-4 py-2 border-2 border-[hsl(var(--ink-charcoal))] font-blackops text-sm tracking-[0.18em] uppercase hover:bg-[hsl(var(--paper))] hover:text-ink transition-colors ${
+                isCurrent("#contact") ? "bg-[hsl(var(--paper))] text-ink" : "bg-[hsl(var(--ink-charcoal))] text-[hsl(var(--paper))]"
+              }`}
             >
               INITIATE CONTACT
             </a>
@@ -96,19 +118,26 @@ const Navbar = () => {
             className="min-[1240px]:hidden border-t-2 border-[hsl(var(--ink-charcoal))] bg-paper-cream"
           >
             <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-5 flex flex-col gap-3">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-center justify-between font-stencil text-base tracking-[0.18em] text-ink uppercase hover:text-ink transition-colors border-b border-dashed-ink pb-2"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <span>{item.label}</span>
-                  <span className="font-courier text-[13px] text-ink-brown">{item.code}</span>
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const current = isCurrent(item.href);
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    aria-current={current ? "location" : undefined}
+                    className={`flex items-center justify-between font-stencil text-base tracking-[0.18em] uppercase transition-colors border-b border-dashed-ink pb-2 ${
+                      current ? "bg-ink text-[hsl(var(--paper))] px-2 pt-2" : "text-ink hover:text-ink"
+                    }`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <span>{item.label}</span>
+                    <span className={`font-courier text-[13px] ${current ? "" : "text-ink-brown"}`}>{item.code}</span>
+                  </a>
+                );
+              })}
               <a
                 href="#contact"
+                aria-current={isCurrent("#contact") ? "location" : undefined}
                 className="mt-2 px-4 py-2.5 border-2 border-[hsl(var(--ink-charcoal))] bg-[hsl(var(--ink-charcoal))] text-[hsl(var(--paper))] font-blackops text-sm tracking-[0.18em] uppercase text-center"
                 onClick={() => setMobileOpen(false)}
               >
