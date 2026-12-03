@@ -4,13 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const KEY = "drift-paint";
 
-/** The four liveries. `null` is the factory colour. */
-const PAINTS: { id: string | null; name: string; swatch: string }[] = [
-  { id: null, name: "Veilside orange", swatch: "linear-gradient(135deg, hsl(22 100% 54%), hsl(336 100% 60%))" },
+/** The four liveries. With nothing saved, the theme's own factory paint shows. */
+const PAINTS: { id: string; name: string; swatch: string }[] = [
+  { id: "orange", name: "Veilside orange", swatch: "linear-gradient(135deg, hsl(22 100% 54%), hsl(336 100% 60%))" },
   { id: "neon", name: "Shibuya magenta", swatch: "linear-gradient(135deg, hsl(322 100% 60%), hsl(186 100% 55%))" },
   { id: "lime", name: "Garage lime", swatch: "linear-gradient(135deg, hsl(24 100% 54%), hsl(88 90% 55%))" },
   { id: "red", name: "Rising sun red", swatch: "linear-gradient(135deg, hsl(356 92% 52%), hsl(0 0% 90%))" },
 ];
+
+/** Day leaves the factory in Rising Sun red, night in Veilside orange (see index.css). */
+const factoryPaint = (night: boolean) => (night ? "orange" : "red");
+
+const isNight = () => typeof document === "undefined" || document.documentElement.classList.contains("dark");
 
 const readPaint = () => {
   try {
@@ -27,11 +32,22 @@ const readPaint = () => {
 const PaintShop = ({ className = "" }: { className?: string }) => {
   const [open, setOpen] = useState(false);
   const [paint, setPaint] = useState<string | null>(readPaint);
+  const [night, setNight] = useState(isNight);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  const apply = useCallback((id: string | null) => {
+  // Follow the day/night switch so the factory paint shown here stays right
+  useEffect(() => {
     const root = document.documentElement;
-    PAINTS.forEach((p) => p.id && root.classList.remove(`paint-${p.id}`));
+    const observer = new MutationObserver(() => setNight(root.classList.contains("dark")));
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const apply = useCallback((choice: string) => {
+    const root = document.documentElement;
+    // Picking the current theme's factory paint clears the choice, so the other theme keeps its own factory paint
+    const id = choice === factoryPaint(root.classList.contains("dark")) ? null : choice;
+    PAINTS.forEach((p) => root.classList.remove(`paint-${p.id}`));
     if (id) root.classList.add(`paint-${id}`);
     try {
       if (id) localStorage.setItem(KEY, id);
@@ -56,7 +72,8 @@ const PaintShop = ({ className = "" }: { className?: string }) => {
     };
   }, [open]);
 
-  const current = PAINTS.find((p) => p.id === paint) ?? PAINTS[0];
+  const shown = paint ?? factoryPaint(night);
+  const current = PAINTS.find((p) => p.id === shown) ?? PAINTS[0];
 
   return (
     <div ref={boxRef} className={`relative ${className}`}>
@@ -85,7 +102,7 @@ const PaintShop = ({ className = "" }: { className?: string }) => {
           >
             <div className="hud-label px-2 py-2">Paint shop</div>
             {PAINTS.map((p) => {
-              const active = p.id === paint;
+              const active = p.id === shown;
               return (
                 <button
                   key={p.name}
