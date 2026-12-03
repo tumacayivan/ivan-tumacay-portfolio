@@ -14,12 +14,17 @@ const SectionDivider = ({
   return (
     <div
       aria-hidden
+      data-divider
       className="relative w-full bg-paper-cream border-y border-ink/40 paper-grain overflow-hidden"
     >
       <div className="relative flex items-center justify-between w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-2.5">
         <div className="flex items-center gap-3 font-courier text-[11px] sm:text-[12px] tracking-[0.4em] text-ink-brown uppercase">
           <span className="w-2 h-2 bg-ink animate-pulse-classified" />
-          <span>{label}</span>
+          <span className="relative">
+            {label}
+            {/* Redaction bar: lifted by the scroll (see ScrollFX); invisible without motion */}
+            <span data-fx="redact" className="absolute -inset-x-1.5 -inset-y-0.5 bg-ink opacity-0" />
+          </span>
           <span className="hidden sm:inline opacity-50">·</span>
           <span className="hidden sm:inline">DECLASSIFIED IN TRANSIT</span>
         </div>

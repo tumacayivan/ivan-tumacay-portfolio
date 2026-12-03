@@ -25,7 +25,7 @@ const HeroSection = () => {
   const onPhotoLeave = () => setMagnifier((m) => ({ ...m, visible: false }));
 
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-28 pb-16 paper-grain">
+    <section id="top" className="relative overflow-hidden pt-24 sm:pt-28 pb-16 paper-grain">
       <HeroEffects />
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
         <div className="watermark text-[32.2vw] sm:text-[27.6vw] leading-[0.8] -rotate-3 select-none whitespace-nowrap">

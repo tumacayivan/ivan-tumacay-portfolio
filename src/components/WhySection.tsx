@@ -32,7 +32,7 @@ const WhySection = () => {
 
           <div className="paperclip top-[-12px] left-10 z-10" />
 
-          <div className="absolute top-6 right-6 sm:top-10 sm:right-10 stamp text-4xl sm:text-6xl !p-3 sm:!p-4 z-10">
+          <div data-fx="stamp" className="absolute top-6 right-6 sm:top-10 sm:right-10 stamp text-4xl sm:text-6xl !p-3 sm:!p-4 z-10">
             VERIFIED
           </div>
 
