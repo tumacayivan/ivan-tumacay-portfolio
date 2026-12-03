@@ -9,7 +9,7 @@ const HeroSection = () => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-32 pb-20 paper-grain">
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32 pb-20 paper-grain">
       {/* Layered ambient: blueprint grid + tactical noise + radial vignette */}
       <div
         className="absolute inset-0 opacity-[0.10] pointer-events-none"
