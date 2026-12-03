@@ -24,7 +24,7 @@ const SectionHeading = ({ kanji, kicker, title, accent, children, meta }: Sectio
     transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
     className="relative mb-12 sm:mb-16 grid grid-cols-1 lg:grid-cols-[auto_1fr_minmax(0,0.8fr)] gap-6 lg:gap-10 items-end"
   >
-    <div aria-hidden className="hidden lg:block neon-kanji vertical text-4xl xl:text-5xl self-stretch">
+    <div aria-hidden data-fx="kanji" className="hidden lg:block neon-kanji vertical text-4xl xl:text-5xl self-stretch">
       {kanji}
     </div>
 
@@ -40,7 +40,7 @@ const SectionHeading = ({ kanji, kicker, title, accent, children, meta }: Sectio
         {accent && (
           <>
             {" "}
-            <span className="lean speed-trail">{accent}</span>
+            <span data-fx="accent" className="lean speed-trail inline-block">{accent}</span>
           </>
         )}
       </h2>

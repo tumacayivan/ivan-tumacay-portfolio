@@ -3,6 +3,7 @@ import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import PaintShop from "./drift/PaintShop";
+import { useActiveSection } from "./drift/useActiveSection";
 
 const navItems = [
   { label: "Trading Bots", href: "#trading-bots", kanji: "自動売買" },
@@ -15,6 +16,7 @@ const navItems = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
@@ -51,19 +53,33 @@ const Navbar = () => {
         </a>
 
         <div className="hidden min-[1200px]:flex items-center min-[1760px]:gap-1">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="group relative whitespace-nowrap px-2 min-[1760px]:px-4 py-2 font-hud text-[12px] min-[1760px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1760px]:tracking-[0.14em] text-ink/80 hover:text-ink transition-colors"
-            >
-              <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 text-[9px] tracking-[0.1em] text-sign opacity-0 group-hover:opacity-100 group-hover:-translate-y-0.5 transition-all">
-                {item.kanji}
-              </span>
-              {item.label}
-              <span className="absolute left-2 right-2 min-[1760px]:left-4 min-[1760px]:right-4 bottom-1 h-[2px] bg-drift scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 skew-x-[-20deg]" />
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = item.href === `#${active}`;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`group relative whitespace-nowrap px-2 min-[1760px]:px-4 py-2 font-hud text-[12px] min-[1760px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1760px]:tracking-[0.14em] transition-colors ${
+                  isActive ? "text-ink" : "text-ink/80 hover:text-ink"
+                }`}
+              >
+                <span
+                  className={`absolute left-1/2 -translate-x-1/2 -top-2.5 text-[9px] tracking-[0.1em] text-sign transition-all ${
+                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-hover:-translate-y-0.5"
+                  }`}
+                >
+                  {item.kanji}
+                </span>
+                {item.label}
+                <span
+                  className={`absolute left-2 right-2 min-[1760px]:left-4 min-[1760px]:right-4 bottom-1 h-[2px] bg-drift origin-left transition-transform duration-300 skew-x-[-20deg] ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-2">
@@ -120,7 +136,10 @@ const Navbar = () => {
                   initial={{ x: -30, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.1 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-baseline justify-between py-3 border-b border-line/10 font-display text-2xl uppercase text-ink hover:text-drift transition-colors"
+                  aria-current={item.href === `#${active}` ? "location" : undefined}
+                  className={`flex items-baseline justify-between py-3 border-b border-line/10 font-display text-2xl uppercase hover:text-drift transition-colors ${
+                    item.href === `#${active}` ? "text-drift" : "text-ink"
+                  }`}
                   onClick={() => setMobileOpen(false)}
                 >
                   <span>{item.label}</span>
