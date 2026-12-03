@@ -1,19 +1,5 @@
 import { useEffect, useRef } from "react";
-
-/** Sections the HUD can name, in page order. */
-const SCENES: { id: string; label: string }[] = [
-  { id: "top", label: "Start line" },
-  { id: "subject-profile", label: "Driver" },
-  { id: "trading-bots", label: "Trading bots" },
-  { id: "portfolio", label: "Showreel" },
-  { id: "services", label: "Services" },
-  { id: "process", label: "Pit stop" },
-  { id: "education", label: "Education" },
-  { id: "experience", label: "Race log" },
-  { id: "software-portfolio", label: "Garage" },
-  { id: "why", label: "Spec sheet" },
-  { id: "contact", label: "Contact" },
-];
+import { SECTIONS as SCENES } from "./sections";
 
 /** Upper speed (km/h) of each gear; the last one tops out the gauge. */
 const GEARS = [22, 55, 95, 140, 195, 300];
